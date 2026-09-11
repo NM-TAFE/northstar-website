@@ -17,7 +17,7 @@
     policies: () => N.library(),
     procedures: () => N.library(true),
     categories: () =>
-      `${N.crumbs([{ label: "Categories" }])}${N.heading("Browse by category", "Find related policies, procedures, standards and guides in one place.")}${N.categoryGrid()}`,
+      `${N.crumbs([{ label: "Categories" }])}${N.heading("Browse by category", "Find related policies, procedures, standards and guides in one place.")}${N.categoryGrid(2)}`,
     document: () => N.documentPage(selected),
     help: N.help,
     forms: N.forms,

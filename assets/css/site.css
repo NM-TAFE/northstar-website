@@ -2,12 +2,12 @@
    These additions define Northstar's restrained identity and reading layouts. */
 :root {
   color-scheme: light;
-  --bulma-primary-h: 210;
-  --bulma-primary-s: 52%;
-  --bulma-primary-l: 32%;
-  --bulma-link-h: 210;
-  --bulma-link-s: 62%;
-  --bulma-link-l: 34%;
+  --bulma-primary-h: 173;
+  --bulma-primary-s: 43%;
+  --bulma-primary-l: 29%;
+  --bulma-link-h: 217;
+  --bulma-link-s: 60%;
+  --bulma-link-l: 40%;
   --bulma-body-color: #263344;
   --bulma-body-background-color: #f7f8fa;
   --bulma-scheme-h: 215;
@@ -17,7 +17,14 @@
   --bulma-strong-color: #172c42;
   --site-ink: #203348;
   --site-muted: #576575;
-  --site-brand: #245681;
+  --site-brand: #295db0;
+  --site-teal: #28695f;
+  --site-blue-light: #edf3fd;
+  --site-teal-light: #edf6f2;
+  --site-violet: #65508b;
+  --site-violet-light: #f3eff8;
+  --site-amber: #805d25;
+  --site-amber-light: #faf3e6;
   --site-border: #dce2e8;
 }
 html {
@@ -44,7 +51,7 @@ a:hover {
   color: #163853;
 }
 :focus-visible {
-  outline: 3px solid #276ba3;
+  outline: 3px solid var(--site-brand);
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -74,7 +81,7 @@ a:hover {
 }
 .site-header {
   background: #fff;
-  border-bottom: 1px solid var(--site-border);
+  border-bottom: 1px solid #cad8e9;
 }
 .site-navbar {
   background: #fff;
@@ -95,7 +102,8 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #eaf0f6;
+  background: var(--site-brand);
+  color: #fff;
   border-radius: 6px;
   font-size: 2rem;
 }
@@ -115,8 +123,8 @@ a:hover {
   font-size: 1.35rem;
 }
 .navbar-item.is-active {
-  background: #edf3f8;
-  color: #194f79;
+  background: var(--site-blue-light);
+  color: var(--site-brand);
   border-radius: 4px;
   font-weight: 650;
 }
@@ -141,7 +149,7 @@ a:hover {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #526c82;
+  color: var(--site-teal);
   margin-bottom: 0.6rem;
 }
 .page-heading {
@@ -167,19 +175,19 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  background: #fff;
-  border: 1px solid #a6b8c8;
+  background: var(--site-blue-light);
+  border: 1px solid #89a8d4;
   border-radius: 6px;
   padding: 1rem 1.2rem;
   width: 100%;
-  color: #526575;
+  color: #264d80;
   text-align: left;
   font: inherit;
   cursor: pointer;
 }
 .search-trigger:hover {
   border-color: var(--site-brand);
-  background: #fcfdff;
+  background: #e3edfc;
 }
 .search-trigger > span:first-child {
   font-size: 1.6rem;
@@ -190,10 +198,11 @@ a:hover {
   margin-left: auto;
   font-size: 0.8rem;
   color: var(--site-brand);
+  font-weight: 700;
   white-space: nowrap;
 }
 kbd {
-  background: #eff3f6;
+  background: #dce7f8;
   padding: 0.1rem 0.45rem;
   border-radius: 3px;
   margin-left: 0.5rem;
@@ -221,14 +230,14 @@ kbd {
   gap: 1rem;
 }
 .quick-actions > a {
-  background: #fff;
+  background: var(--action-tint, var(--site-blue-light));
+  color: var(--action-ink, var(--site-brand));
   padding: 1.1rem 1.2rem;
   border-radius: 5px;
-  border: 1px solid var(--site-border);
+  border: 1px solid transparent;
 }
 .quick-actions > a:hover {
-  background: #eef4f8;
-  border-color: #adc1d1;
+  border-color: var(--action-ink, var(--site-brand));
 }
 .quick-action-title {
   display: flex;
@@ -263,24 +272,24 @@ kbd {
   padding: 1.3rem 0;
   border-bottom: 1px solid var(--site-border);
 }
-.category-link:hover h3 {
+.category-link:hover :is(h2, h3) {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 .category-number {
-  background: #eaf0f5;
-  color: #456580;
+  background: var(--action-tint, var(--site-blue-light));
+  color: var(--action-ink, var(--site-brand));
   font-size: 0.75rem;
   font-weight: 650;
   border-radius: 4px;
   padding: 0.3rem 0.45rem;
   margin-top: 0.1rem;
 }
-.category-link h3 {
+.category-link :is(h2, h3) {
   font-size: 1rem;
   font-weight: 650;
   margin-bottom: 0.3rem;
-  color: #245681;
+  color: var(--action-ink, var(--site-brand));
 }
 .category-link p {
   font-size: 0.85rem;
@@ -373,8 +382,8 @@ kbd {
 }
 .notice {
   padding: 1.5rem;
-  background: #edf3f8;
-  border-left: 3px solid #7194b0;
+  background: var(--site-teal-light);
+  border-left: 3px solid var(--site-teal);
   border-radius: 0 4px 4px 0;
 }
 .notice p {
@@ -392,8 +401,8 @@ kbd {
   font-weight: 600;
 }
 .notice-neutral {
-  background: #f0f1f3;
-  border-left-color: #b0bac4;
+  background: var(--site-blue-light);
+  border-left-color: #7897c6;
 }
 .help-strip {
   display: grid;
@@ -419,7 +428,7 @@ kbd {
 }
 .site-footer {
   padding: 2rem 1.5rem;
-  background: #eef1f4;
+  background: #edf2f8;
   border-top: 1px solid var(--site-border);
 }
 .footer-top {
@@ -677,7 +686,7 @@ kbd {
 }
 .search-result:hover,
 .search-result:focus-visible {
-  background: #eff5f9;
+  background: var(--site-blue-light);
 }
 .result-title {
   display: block;
@@ -718,6 +727,54 @@ kbd {
   white-space: nowrap;
   border: 0;
 }
+/* Muted Bulma-inspired accents: stronger ink, lightly shaded surfaces. */
+.section-block > .title,
+.section-heading .title,
+.policy-content h2,
+.contact-entry .title {
+  color: var(--site-teal);
+}
+.category-link[href$="category=people"],
+.category-link[href$="category=sustainability"],
+.quick-actions > a[href$="request-annual-leave"] {
+  --action-ink: var(--site-teal);
+  --action-tint: var(--site-teal-light);
+}
+.category-link[href$="category=ai"],
+.category-link[href$="category=privacy"],
+.quick-actions > a[href$="report-a-phishing-email"] {
+  --action-ink: var(--site-violet);
+  --action-tint: var(--site-violet-light);
+}
+.category-link[href$="category=whs"],
+.category-link[href$="category=facilities"],
+.quick-actions > a[href$="report-a-workplace-incident"] {
+  --action-ink: var(--site-amber);
+  --action-tint: var(--site-amber-light);
+}
+.category-arrow {
+  color: var(--action-ink, var(--site-brand));
+}
+#siteNav [data-open-search] {
+  background: var(--site-brand);
+  border-color: var(--site-brand);
+  color: #fff;
+}
+#siteNav [data-open-search]:hover {
+  background: #214d93;
+  border-color: #214d93;
+}
+#siteNav .shortcut {
+  color: #fff;
+}
+.attention-layout .notice-neutral {
+  background: var(--site-amber-light);
+  border-left-color: var(--site-amber);
+}
+.attention-layout .notice-neutral .eyebrow {
+  color: var(--site-amber);
+}
+
 @media screen and (max-width: 1023px) {
   .navbar-menu {
     box-shadow: none;
@@ -802,7 +859,7 @@ kbd {
   }
   .toc {
     padding: 0.4rem 1rem;
-    background: #edf1f5;
+    background: var(--site-blue-light);
     border: 0;
     border-radius: 4px;
   }

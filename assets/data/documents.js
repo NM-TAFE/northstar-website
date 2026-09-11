@@ -296,6 +296,41 @@
       ];
       docs.push(d);
     });
+  // Additional guidance belongs only to the documents where it changes a decision.
+  const additions = {
+    "Artificial Intelligence Acceptable Use Policy": {
+      heading: "Examples of use",
+      items: [
+        "Permitted without company data: ask a public service to suggest headings for a fictional meeting agenda, then review the result.",
+        "Approval required: summarise an internal project report in an organisation-approved service only if that service is approved for the report’s classification and purpose.",
+        "Not permitted: upload employee performance records to a public chatbot or accept an AI-generated adverse employment recommendation without an accountable human decision."
+      ]
+    },
+    "Data Backup Policy": {
+      heading: "Restore verification",
+      text: "A successful backup job is not proof of recoverability. During a restore test, the service owner checks that files can be opened, key application functions work and the recovered point meets the agreed business objective. Keep the test evidence, elapsed recovery time and any gaps with the service continuity plan."
+    },
+    "Financial Delegations": {
+      heading: "Acting arrangements",
+      text: "An acting delegation must be approved by Executive and recorded by Finance before it is used. It identifies the acting role, permitted decision types, limit and start and end dates. Absence of an approver is not permission to self-approve; refer the commitment to another authorised independent delegate."
+    },
+    "Working from Home / Remote Work Policy": {
+      heading: "Changes to the arrangement",
+      text: "Notify the manager before changing the approved work location or regular hours. A move interstate or overseas requires People and Culture, ICT and Risk review before work begins because access, insurance and employment arrangements may be affected. Short-term flexibility does not authorise a permanent location change."
+    },
+    "Intellectual Property Policy": {
+      heading: "Software and source materials",
+      items: [
+        "Keep a dependency and licence record for third-party software delivered with a project, including any distribution conditions.",
+        "A public repository is an external release. Obtain the same review required for publication before pushing company source code to it.",
+        "Escalate uncertainty about ownership or licence compatibility to Risk for specialist advice before release."
+      ]
+    }
+  };
+  Object.entries(additions).forEach(([title, section]) => {
+    const doc = docs.find(d => d.title === title);
+    doc.sections.splice(doc.sections.findIndex(s => s.heading === "Requirements") + 1, 0, section);
+  });
   const remote = docs.find((d) => d.title === "Remote Access Policy");
   remote.version = "2.1";
   remote.relatedDocuments.push(

@@ -122,8 +122,8 @@ window.Northstar = (() => {
   function result(d) {
     return `<a class="search-result" href="${url(d)}"><span class="result-title">${escape(d.title)}</span><span class="result-meta">${escape(category(d.category).name)} · ${escape(d.documentType)} · ${escape(d.status)}</span><span class="result-description">${escape(d.summary)}</span></a>`;
   }
-  function categoryGrid() {
-    return `<div class="category-grid">${categories.map((c, i) => `<a class="category-link" href="policies.html?category=${c.id}"><span class="category-number" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span><h3>${escape(c.name)}</h3><p>${escape(c.description)}</p><span class="muted is-size-7">${documents.filter((d) => d.category === c.id && !["Draft", "Superseded"].includes(d.status)).length} published documents</span></span><span class="category-arrow" aria-hidden="true">↗</span></a>`).join("")}</div>`;
+  function categoryGrid(level = 3) {
+    return `<div class="category-grid">${categories.map((c, i) => `<a class="category-link" href="policies.html?category=${c.id}"><span class="category-number" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><div><h${level}>${escape(c.name)}</h${level}><p>${escape(c.description)}</p><span class="muted is-size-7">${documents.filter((d) => d.category === c.id && !["Draft", "Superseded"].includes(d.status)).length} published documents</span></div><span class="category-arrow" aria-hidden="true">↗</span></a>`).join("")}</div>`;
   }
   function home() {
     const recent = documents
